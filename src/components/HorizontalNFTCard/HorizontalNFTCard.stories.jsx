@@ -39,5 +39,6 @@ Normal.args = {
   },
   tag: "Athletes",
   title: "Maikel Franco",
-  src: "/p.png"
+  src: "/p.png",
+  rewards: "rare"
 };
