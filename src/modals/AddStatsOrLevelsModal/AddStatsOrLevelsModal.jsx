@@ -12,33 +12,12 @@ import cssStyles from "./AddStatsOrLevelsModal.module.css";
 //uuid
 import { v4 } from "uuid";
 
-const fakeData = [
-  {
-    name: "Name",
-    score: 3,
-    maxScore: 7,
-    id: "1",
-  },
-  {
-    name: "Speed",
-    score: 1,
-    maxScore: 7,
-    id: "2",
-  },
-  {
-    name: "Speed",
-    score: 4,
-    maxScore: 7,
-    id: "3",
-  },
-];
-
 export const AddStatsOrLevelsModal = ({
   title,
   description,
   isModalOpened,
   setIsModalOpened,
-  data = fakeData,
+  data,
 }) => {
   const [modalData, setModalData] = useState(data);
 
@@ -59,6 +38,17 @@ export const AddStatsOrLevelsModal = ({
   };
 
   const handleDelete = (id) => {
+    if (modalData.length === 1) {
+      setModalData([{
+        name: "",
+        score: undefined,
+        maxScore: undefined,
+        id: v4(),
+      }]);
+
+      return;
+    }
+
     setModalData(modalData.filter((elem) => elem.id !== id));
   };
 
