@@ -14,7 +14,7 @@ import { videos, audios, images } from "../../helpers/extentions";
 //styles
 import styles from "./SquareNFTCard.module.scss";
 
-export const SquareNFTCard = ({ name, category, status, price, owner, fileName }) => {
+export const SquareNFTCard = ({ name, category, status, price, owner, fileName, collection }) => {
   const [tokenFileError, setTokenFileError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [typeOfTokenFile, setTypeOfTokenFile] = useState();
@@ -111,13 +111,13 @@ export const SquareNFTCard = ({ name, category, status, price, owner, fileName }
           <span>{name}</span>
         </div>
         {price && <div className={styles.price}>
-          <AmountWithIcon amount={1500} color="red" />
+          <AmountWithIcon amount={price} color="red" />
           <AmountDifference direction="down" percent="12" />
         </div>}
         <div className={styles.bottomSection}>
           <div className={styles.bottomLeft}>
             <div className={styles.collection}>
-              <span>Collection</span>
+              <span>{collection.name}</span>
             </div>
             <div className={styles.address}>
               {owner.publicAddress.substring(0, 6)}...
